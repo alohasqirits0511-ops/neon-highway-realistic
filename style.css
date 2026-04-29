@@ -165,7 +165,7 @@ h1, h2, h3, .logo, .greeting {
 
 /* Nav */
 nav {
-    padding: 1.5rem 2rem;
+    padding: 1rem 2rem;
     position: fixed;
     width: 100%;
     top: 0;
@@ -173,7 +173,26 @@ nav {
     background-color: var(--retro-red);
     border-bottom: 5px solid var(--ink-black);
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.retro-btn {
+    font-family: 'Righteous', "Noto Sans JP", cursive;
+    background-color: var(--retro-yellow);
+    color: var(--ink-black);
+    text-decoration: none;
+    padding: 0.5rem 1.5rem;
+    border: 3px solid var(--ink-black);
+    box-shadow: 4px 4px 0 var(--ink-black);
+    font-size: 1.2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+}
+
+.retro-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink-black);
 }
 
 .logo {

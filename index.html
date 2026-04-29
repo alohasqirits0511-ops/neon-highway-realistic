@@ -3,130 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>sou1959 | Retro Intro</title>
-    <meta name="description" content="sou1959の自己紹介ページです。ギター、音楽、映画鑑賞が好き。AIとともに新しいものを作る挑戦をしています。">
+    <title>Neon Highway | Games</title>
     <!-- Google Fonts for Retro American Style -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Righteous&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="minigame.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
-<body>
-    <!-- Live House Background for Easter Egg Mode -->
+<body class="neon-diner-mode">
+    <!-- Live House Background -->
     <div class="live-house-bg">
         <div class="stage-lights"></div>
-        <div class="band-instruments">
-            <div class="bass-section">
-                <img src="assets/bass_amp.png" alt="Ampeg Bass Amp" class="instrument bass-amp">
-                <img src="assets/bass.png" alt="Bass" class="instrument bass">
-            </div>
-            <img src="assets/drums.png" alt="Drums" class="instrument drums">
-            <div class="guitar-section">
-                <img src="assets/amp.png" alt="Amp" class="instrument amp">
-                <img src="assets/guitar.png" alt="Guitar" class="instrument guitar-lead">
-            </div>
-        </div>
     </div>
 
     <div class="checker-border"></div>
 
     <nav>
-        <div class="logo">sou1959</div>
+        <div class="logo">Realistic 3D Police Chase</div>
     </nav>
 
-    <main>
-        <!-- Hero Section -->
-        <section id="hero" class="hero fade-in">
-            <div class="retro-badge">
-                <span class="badge-text">100%</span>
-                <span class="badge-sub">ORIGINAL</span>
+    <main class="game-container">
+        <h1 class="game-title">3D Police Chase</h1>
+        
+        <div class="game-ui">
+            <div class="score-board">
+                <span>SCORE: <span id="score">0</span></span>
+                <span style="margin-left: 2rem; color: #00ffcc;">$ <span id="totalCoins">0</span></span>
+                <button id="mainHomeBtn" class="retro-btn" style="margin-left:auto; padding: 5px 15px; font-size: 0.8rem; background: #555;">HOME</button>
             </div>
-            <div class="hero-content retro-box">
-                <p class="greeting">Hey there, I'm</p>
-                <h1>sou1959</h1>
-                <p class="subtitle">Music, Movies & Creator</p>
-            </div>
-            <div class="scroll-indicator">
-                <p>KEEP SCROLLING</p>
-                <div class="arrow-down">▼</div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="fade-in">
-            <h2 class="section-title">About Me</h2>
-            <div class="retro-box alt-color">
-                <ul class="hobby-list">
-                    <li>
-                        <div class="icon-wrap red-bg guitar-container" title="クリックしてみて！" style="cursor: pointer;">
-                            <span class="icon guitar-icon">🎸</span>
-                            <span class="note n1">♪</span>
-                            <span class="note n2">♫</span>
-                            <span class="note n3">🎶</span>
-                        </div>
-                        <div class="text-wrap">
-                            <h3>得意なこと</h3>
-                            <p>ギターを弾くこと。リズムとメロディで最高にシャウトするのが好きです。</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="icon-wrap teal-bg eq-container">
-                            <div class="equalizer">
-                                <span class="eq-bar"></span>
-                                <span class="eq-bar"></span>
-                                <span class="eq-bar"></span>
-                            </div>
-                        </div>
-                        <div class="text-wrap">
-                            <h3>興味・関心</h3>
-                            <p>音楽や映画鑑賞。古き良き名作から最新の作品までインスピレーションの源です。</p>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- AI Section -->
-        <section id="ai" class="fade-in">
-            <h2 class="section-title">AI & Me</h2>
-            <div class="cards-grid">
-                <div class="retro-box card-hover yellow-bg">
-                    <div class="card-icon">💡</div>
-                    <h3>AIとはどんな存在か</h3>
-                    <p>自分の考えやアイデアをブラッシュアップしてくれるような、頼もしい相棒（バディ）です。</p>
+            
+            <div class="canvas-wrapper" id="game-container">
+                <div id="rearview-mirror"></div>
+                
+                <!-- Home Screen Overlay -->
+                <div id="homeScreen" class="overlay">
+                    <h1 class="neon-title" style="font-size: 4rem;">POLICE CHASE</h1>
+                    <p>究極のフォトリアル・ドライブ・シミュレーター</p>
+                    <div class="menu-buttons">
+                        <button id="toPreGameBtn" class="retro-btn large">DRIVE</button>
+                        <button id="toGarageBtn" class="retro-btn large" style="background: #008080">GARAGE</button>
+                    </div>
+                    <div class="stats-mini">TOTAL COINS: <span class="coin-val">$ 0</span></div>
                 </div>
-                <div class="retro-box card-hover red-bg dark-text">
-                    <div class="card-icon">🚀</div>
-                    <h3>今後の向き合い方</h3>
-                    <p>AIを使いこなし、一緒に新しいものや面白いものをドンドン生み出していきたいです。</p>
+
+                <!-- Pre-Game Selection Overlay -->
+                <div id="preGameOverlay" class="overlay hidden">
+                    <h2>SELECT YOUR RIDE</h2>
+                    <p>ミッションに使用する車両を選択してください</p>
+                    <div id="selection-list" class="car-selection-grid mini">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:1rem;">
+                        <button id="startFinalBtn" class="retro-btn">IGNITION</button>
+                        <button id="backToHomeFromPreBtn" class="retro-btn" style="background:#555">BACK</button>
+                    </div>
+                </div>
+
+                <div id="startScreen" class="overlay hidden">
+                    <!-- Legacy, will skip or repurpose -->
+                </div>
+
+                <!-- Speed Warning Overlay -->
+                <div id="warningOverlay" class="warning-text hidden">POLICE CLOSING IN!<br>SPEED UP!</div>
+
+                <div id="garageOverlay" class="overlay hidden">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">GARAGE</h2>
+                    <p style="margin-bottom: 1rem;">全9車種をコンプリートしろ！</p>
+                    <div class="car-selection-grid">
+                        <div class="car-card selected" id="card-golf">
+                            <div class="car-preview-3d" id="preview-golf"></div>
+                            <div class="car-name">GOLF MK1</div>
+                            <div class="car-price">OWNED</div>
+                            <button class="retro-btn select-btn" id="btn-select-golf">SELECT</button>
+                        </div>
+                        <div class="car-card" id="card-fiat">
+                            <div class="car-preview-3d" id="preview-fiat"></div>
+                            <div class="car-name" style="color:#ffeb3b">500 NUOVA</div>
+                            <div class="car-price">20,000</div>
+                            <button class="retro-btn buy-btn" id="btn-buy-fiat">BUY</button>
+                            <button class="retro-btn select-btn hidden" id="btn-select-fiat">SELECT</button>
+                        </div>
+                        <div class="car-card" id="card-silvia">
+                            <div class="car-preview-3d" id="preview-silvia"></div>
+                            <div class="car-name" style="color:#ffffff">SILVIA S15</div>
+                            <div class="car-price">45,000</div>
+                            <button class="retro-btn buy-btn" id="btn-buy-silvia">BUY</button>
+                            <button class="retro-btn select-btn hidden" id="btn-select-silvia">SELECT</button>
+                        </div>
+                        <div class="car-card" id="card-180sx">
+                            <div class="car-preview-3d" id="preview-180sx"></div>
+                            <div class="car-name" style="color:#ff5722">180SX</div>
+                            <div class="car-price">60,000</div>
+                            <button class="retro-btn buy-btn" id="btn-buy-180sx">BUY</button>
+                            <button class="retro-btn select-btn hidden" id="btn-select-180sx">SELECT</button>
+                        </div>
+                        <div class="car-card" id="card-alfa">
+                            <div class="car-preview-3d" id="preview-alfa"></div>
+                            <div class="car-name" style="color:#d32f2f">ALFA GTV</div>
+                            <div class="car-price">90,000</div>
+                            <button class="retro-btn buy-btn" id="btn-buy-alfa">BUY</button>
+                            <button class="retro-btn select-btn hidden" id="btn-select-alfa">SELECT</button>
+                        </div>
+                        <div class="car-card" id="card-benz">
+                            <div class="car-preview-3d" id="preview-benz"></div>
+                            <div class="car-name" style="color:#9e9e9e">BENZ G-CLASS</div>
+                            <div class="car-price">150,000</div>
+                            <button class="retro-btn buy-btn" id="btn-buy-benz">BUY</button>
+                            <button class="retro-btn select-btn hidden" id="btn-select-benz">SELECT</button>
+                        </div>
+                        <div class="car-card" id="card-911">
+                            <div class="car-preview-3d" id="preview-911"></div>
+                            <div class="car-name" style="color:#03a9f4">911 (964)</div>
+                            <div class="car-price">250,000</div>
+                            <button class="retro-btn buy-btn" id="btn-buy-911">BUY</button>
+                            <button class="retro-btn select-btn hidden" id="btn-select-911">SELECT</button>
+                        </div>
+                        <div class="car-card" id="card-356">
+                            <div class="car-preview-3d" id="preview-356"></div>
+                            <div class="car-name" style="color:#c0c0c0">356 SPEEDSTER</div>
+                            <div class="car-price">400,000</div>
+                            <button class="retro-btn buy-btn" id="btn-buy-356">BUY</button>
+                            <button class="retro-btn select-btn hidden" id="btn-select-356">SELECT</button>
+                        </div>
+                        <div class="car-card" id="card-f40">
+                            <div class="car-preview-3d" id="preview-f40"></div>
+                            <div class="car-name" style="color:#ff0000">F40</div>
+                            <div class="car-price">1,000,000</div>
+                            <button class="retro-btn buy-btn" id="btn-buy-f40">BUY</button>
+                            <button class="retro-btn select-btn hidden" id="btn-select-f40">SELECT</button>
+                        </div>
+                    </div>
+                    <button id="closeGarageBtn" class="retro-btn" style="margin-top: 1rem;">CLOSE</button>
+                </div>
+
+                <!-- Intro Video Overlay -->
+                <div id="videoOverlay" class="overlay hidden">
+                    <video id="introVideo" width="100%" height="100%">
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-police-car-chase-at-night-1147-preview.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="skip-hint">PLAYING INTRO...</div>
+                </div>
+                </div> <!-- End of videoOverlay -->
+                
+                <div id="gameOverScreen" class="overlay hidden">
+                    <h2 id="gameOverTitle">CRASHED!</h2>
+                    <p id="gameOverMsg">逃走失敗...</p>
+                    <p>Final Score: <span id="finalScore">0</span></p>
+                    <div style="display:flex; gap:10px; margin-top:1rem;">
+                        <button id="restartBtn" class="retro-btn">RETRY</button>
+                        <button id="toHomeBtn" class="retro-btn" style="background:#555">HOME</button>
+                    </div>
+                </div>
+            </div> <!-- End of game-container -->
+            
+            <div id="warningOverlay" class="warning-text hidden">POLICE CLOSING IN!<br>SPEED UP!</div>
+            
+            <div class="controls-hint">
+                <div class="key-row">
+                    <div class="key-hint" id="key-up">↑</div>
+                </div>
+                <div class="key-row">
+                    <div class="key-hint" id="key-left">←</div>
+                    <div class="key-hint" id="key-down">↓</div>
+                    <div class="key-hint" id="key-right">→</div>
                 </div>
             </div>
-        </section>
-
-        <!-- Challenge Section -->
-        <section id="challenge" class="fade-in">
-            <h2 class="section-title">New Challenges</h2>
-            <div class="retro-box showcase">
-                <div class="tape tape-top-left"></div>
-                <div class="tape tape-bottom-right"></div>
-                
-                <h3 class="highlight-title">「今まで無いような新しいアプリを作りたい」</h3>
-                <p class="showcase-desc">この授業を通して、常識をひっくり返すような革新的なアプリケーションの開発に挑戦します。</p>
-                
-                <hr class="retro-hr">
-                
-                <h3 class="highlight-title">「未来を想像する」</h3>
-                <p class="showcase-desc">AIが今後どう発展していくのか、ワクワクするような未来が想像できる技術について深くリザーチしたいです。</p>
-            </div>
-        </section>
+        </div>
     </main>
 
     <div class="checker-border bottom"></div>
 
-    <footer>
-        <p>&copy; 2026 sou1959. Let's Rock the Future.</p>
-    </footer>
-
-    <script src="script.js"></script>
+    <script src="minigame.js"></script>
 </body>
 </html>

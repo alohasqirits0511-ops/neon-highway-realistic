@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sou1959 | Neon Highway</title>
+    <!-- Google Fonts for Retro American Style -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Righteous&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="minigame.css">
+</head>
+<body class="neon-diner-mode">
+    <!-- Live House Background -->
+    <div class="live-house-bg">
+        <div class="stage-lights"></div>
+    </div>
+
+    <div class="checker-border"></div>
+
+    <nav>
+        <div class="logo">sou1959</div>
+        <a href="index.html" class="nav-btn retro-btn">BACK TO HOME</a>
+    </nav>
+
+    <main class="game-container">
+        <h1 class="game-title">Neon Highway</h1>
+        
+        <div class="game-ui">
+            <div class="score-board">
+                <span>SCORE: <span id="score">0</span></span>
+            </div>
+            
+            <div class="canvas-wrapper">
+                <canvas id="gameCanvas" width="400" height="600"></canvas>
+                
+                <div id="startScreen" class="overlay">
+                    <h2>READY?</h2>
+                    <p>矢印キー（またはW/A/S/D）で<br>前後左右に動いて障害物を避けろ！</p>
+                    <button id="startBtn" class="retro-btn">START DRIVING</button>
+                </div>
+                
+                <div id="gameOverScreen" class="overlay hidden">
+                    <h2>CRASHED!</h2>
+                    <p>Final Score: <span id="finalScore">0</span></p>
+                    <button id="restartBtn" class="retro-btn">DRIVE AGAIN</button>
+                </div>
+            </div>
+            
+            <div class="controls-hint">
+                <div class="key-row">
+                    <div class="key-hint" id="key-up">↑</div>
+                </div>
+                <div class="key-row">
+                    <div class="key-hint" id="key-left">←</div>
+                    <div class="key-hint" id="key-down">↓</div>
+                    <div class="key-hint" id="key-right">→</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="checker-border bottom"></div>
+
+    <script src="minigame.js"></script>
+</body>
+</html>
